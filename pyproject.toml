@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agy-gjc-mgr"
+version = "2.0.0"
+description = "Anti-Ban multi-profile manager, GJC harness launcher, and TUI dashboard for Google Antigravity CLI (agy) & Gajae-Code (gjc)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+agy-gjc-mgr = "agy_gjc_mgr.cli:main"
+agm = "agy_gjc_mgr.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agy_gjc_mgr*"]
