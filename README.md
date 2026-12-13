@@ -20,6 +20,8 @@ Built on the Anti-Ban principles of [`yazzang-homelab/agy-acct`](https://github.
 Requires Python 3.10+ (zero external runtime dependencies).
 
 ```bash
+git clone https://github.com/yazzang-homelab/agy-gjc-mgr.git
+cd agy-gjc-mgr
 ./install.sh
 ```
 

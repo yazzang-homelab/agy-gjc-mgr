@@ -4,10 +4,42 @@
 
 **Google Antigravity CLI (`agy`)** 와 **Gajae-Code (`gjc`)** 하네스를 **정지(ToS 위반) 위험 없이** 함께 관리·실행하는 개인용 통합 CLI 및 인터랙티브 TUI 대시보드입니다.
 
-[`yazzang-homelab/agy-acct`](https://github.com/yazzang-homelab/agy-acct) 의 엄격한 Anti-Ban 철학을 계승하면서, `agy v1.5.30+` 공식 인증 CLI(`agy login --status`, `agy logout`, `--no-browser`), `gjc` 공식 ACP 프로바이더(`agy acp` `bridge`/`agent` 모드), 그리고 실시간 쿼터·역할 모델·헬스 대시보드 TUI를 통합했습니다.
-
 > **비공식 서드파티 도구입니다.** Google 및 Gajae-Code 와 제휴·승인 관계가 없습니다.
 > 문서화된 공식 CLI·환경변수만 사용하며, OAuth 토큰 추출·프록시·계정 풀링을 절대 수행하지 않습니다. [`NOTICE.md`](NOTICE.md) 참고.
+
+---
+
+## 한눈에 보기 (30초 요약)
+
+- **무엇을 하는 도구인가요?**
+  - **GJC (`gjc`)** = 코딩 도구(파일 읽기/수정, 터미널, 계획·리뷰 워크플로)와 하네스
+  - **Antigravity (`agy`)** = AI 모델(Gemini 4 Neon/Carbon/Hydrogen, Claude Opus/Sonnet 5.5)
+  - **`agy-gjc-mgr` (단축 `agm`)** = 이 둘을 **계정 정지 걱정 없이** 연결·관리하고, 남은 쿼터와 계정 상태를 한 화면(TUI)에서 보며 바로 실행하는 리모컨입니다.
+- **왜 밴(정지) 위험이 없나요?**
+  - 로그인 토큰을 몰래 뽑아 `/v1` 프록시로 돌리거나 여러 계정을 자동 로테이션하지 않습니다.
+  - Google이 공식 제공하는 `agy` CLI 명령(`agy acp`, `agy login --status`, `agy logout`, `agy usage`)과 공식 API 키/ADC 환경변수만 사용합니다.
+
+## 초간단 3단계 시작
+
+```bash
+# 1) 설치 (Python 3.10+만 있으면 됨, 별도 패키지 설치 없음)
+git clone https://github.com/yazzang-homelab/agy-gjc-mgr.git
+cd agy-gjc-mgr
+./install.sh
+
+# 2) 현재 로그인된 agy 계정을 내 슬롯으로 등록 (최초 1회)
+agm add personal --mode oauth
+agm mark-oauth personal
+agm default personal
+
+# 3) 대시보드 열기 또는 바로 GJC + agy 모델 실행!
+agm                  # 대시보드 (쿼터·모델·상태 한눈에 보기 → g 누르면 GJC 실행)
+agm gjc              # 바로 GJC 도구/하네스 + agy 모델 실행
+```
+
+---
+
+[`yazzang-homelab/agy-acct`](https://github.com/yazzang-homelab/agy-acct) 의 엄격한 Anti-Ban 철학을 계승하면서, `agy v1.5.30+` 공식 인증 CLI(`agy login --status`, `agy logout`, `--no-browser`), `gjc` 공식 ACP 프로바이더(`agy acp` `bridge`/`agent` 모드), 그리고 실시간 쿼터·역할 모델·헬스 대시보드 TUI를 통합했습니다.
 
 ---
 
@@ -30,7 +62,7 @@
 외부 Python 패키지 의존성이 없습니다(Python 3.10+ 표준 라이브러리만 사용).
 
 ```bash
-git clone <repo-url> agy-gjc-mgr
+git clone https://github.com/yazzang-homelab/agy-gjc-mgr.git
 cd agy-gjc-mgr
 ./install.sh
 ```
